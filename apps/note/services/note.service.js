@@ -77,6 +77,8 @@ export const noteService = {
     query,
     post,
     remove,
+    update,
+    put,
 }
 
 function query() {
@@ -91,6 +93,13 @@ function remove(noteId){
     return storageService.remove(NOTES_KEY, noteId)
 }
 
+function update(note) {
+    return storageService.put(NOTES_KEY, note)
+}
+
+function put(note) {
+    return storageService.put(NOTES_KEY, note)
+}
 
 function _createData() {
     let notes = utilService.loadFromStorage(NOTES_KEY)

@@ -2,7 +2,7 @@ import { NoteTxt } from "./NoteTxt.jsx"
 import { NoteImg } from "./NoteImg.jsx"
 import { NoteTodos } from "./NoteTodos.jsx"
 
-export function NotePreview({ note, onRemoveNote }) {
+export function NotePreview({ note, onRemoveNote, onEditNote }) {
 
     const DynamicCmp = getDynamicCmp(note.type)
 
@@ -10,6 +10,7 @@ export function NotePreview({ note, onRemoveNote }) {
         <article className="note-preview" style={note.style}>
             <DynamicCmp info={note.info} />
             <button onClick={() => onRemoveNote(note.id)}>Delete</button>
+            <button onClick={() => onEditNote(note)}>Edit</button>
         </article>
     )
 }

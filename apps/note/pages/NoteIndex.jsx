@@ -9,6 +9,8 @@ export function NoteIndex() {
 
     const [notes, setNotes] = useState(null)
 
+    const [noteToEdit, setNoteToEdit] = useState(null)
+
     useEffect(() => {
         loadNotes()
     }, [])
@@ -35,14 +37,28 @@ export function NoteIndex() {
 
     function onRemoveNote(noteId) {
         noteService.remove(noteId)
-        .then(() => {
-            setNotes(prevNotes =>
-                prevNotes.filter(note => note.id !== noteId)
-            )
-        })
-        .catch(err => {
-            console.log('err:', err)
-        })
+            .then(() => {
+                setNotes(prevNotes =>
+                    prevNotes.filter(note => note.id !== noteId)
+                )
+            })
+            .catch(err => {
+                console.log('err:', err)
+            })
+    }
+
+    function onUpdateNote(updatedNote) {
+        noteService.put(updatedNote)
+            .then(savedNote => {
+                setNotes(prevNotes =>
+                    prevNotes.map(note =>
+                        note.id === savedNote.id ? savedNote : note
+                    )
+                )
+            })
+            .catch(err => {
+                console.log('err:', err)
+            })
     }
 
 
@@ -52,9 +68,9 @@ export function NoteIndex() {
         <section className="container">
             <h1>Notes</h1>
 
-            <NoteEdit onAddNote={onAddNote} />
+            <NoteEdit onAddNote={onAddNote} note={noteToEdit} onUpdateNote={onUpdateNote} />
 
-            <NoteList notes={notes} onRemoveNote={onRemoveNote} />
+            <NoteList notes={notes} onRemoveNote={onRemoveNote} onEditNote={setNoteToEdit} />
         </section>
     )
 }

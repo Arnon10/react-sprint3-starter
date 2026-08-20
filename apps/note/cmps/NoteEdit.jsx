@@ -1,8 +1,14 @@
-const { useState } = React
+const { useState, useEffect } = React
 
-export function NoteEdit({ onAddNote }) {
+export function NoteEdit({ onAddNote, note, onUpdateNote }) {
 
-    const [txt, setTxt] = useState('')
+    const [txt, setTxt] = useState(note ? note.info.txt : '')
+
+    useEffect(() => {
+        if (note) {
+            setTxt(note.info.txt)
+        }
+    }, [note])
 
     function handleChange(ev) {
         const target = ev.target
@@ -10,18 +16,30 @@ export function NoteEdit({ onAddNote }) {
     }
 
     function handleSave() {
-        const note = {
-            type: 'NoteTxt',
-            isPinned: false,
-            style: {
-                backGroundColor: '#ffffff'
-            },
-            info: {
-                txt
+        if (note) {
+            const updatedNote = {
+                ...note,
+                info: {
+                    ...note.info,
+                    txt
+                }
             }
-        }
 
-        onAddNote(note)
+            onUpdateNote(updatedNote)
+        } else {
+            const newNote = {
+                type: 'NoteTxt',
+                isPinned: false,
+                style: {
+                    backgroundColor: '#ffffff'
+                },
+                info: {
+                    txt
+                }
+            }
+
+            onAddNote(newNote)
+        }
     }
 
     return (
