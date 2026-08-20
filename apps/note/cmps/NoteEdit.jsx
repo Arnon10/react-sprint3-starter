@@ -75,63 +75,92 @@ export function NoteEdit({ onAddNote, note, onUpdateNote }) {
     return (
         <section className="note-edit">
 
-            {noteType === 'NoteTxt' && (
-                <input
-                    type="text"
-                    name="txt"
-                    placeholder="Take a note"
-                    value={info.txt}
-                    onChange={handleChange}
-                />
-            )}
+            <div className="note-edit-box">
 
-            {noteType === 'NoteImg' && (
-                <React.Fragment>
-                    <input
-                        type="text"
-                        name="url"
-                        placeholder="Image URL"
-                        value={info.url}
-                        onChange={handleChange}
-                    />
+                <div className="note-inputs">
 
-                    <input
-                        type="text"
-                        name="title"
-                        placeholder="Image title"
-                        value={info.title}
-                        onChange={handleChange}
-                    />
-                </React.Fragment>
-            )}
+                    {noteType === 'NoteTxt' && (
+                        <input
+                            type="text"
+                            name="txt"
+                            placeholder="Take a note..."
+                            value={info.txt}
+                            onChange={handleChange}
+                        />
+                    )}
 
-            {noteType === 'NoteTodos' && (
-                <React.Fragment>
-                    <input
-                        type="text"
-                        name="title"
-                        placeholder="Title"
-                        value={info.title}
-                        onChange={handleChange}
-                    />
+                    {noteType === 'NoteImg' && (
+                        <React.Fragment>
+                            <input
+                                type="text"
+                                name="url"
+                                placeholder="Image URL"
+                                value={info.url}
+                                onChange={handleChange}
+                            />
 
-                    <input
-                        type="text"
-                        name="txt"
-                        placeholder="Your tasks, separated by commas"
-                        value={info.txt}
-                        onChange={handleChange}
-                    />
-                </React.Fragment>
-            )}
+                            <input
+                                type="text"
+                                name="title"
+                                placeholder="Image title"
+                                value={info.title}
+                                onChange={handleChange}
+                            />
+                        </React.Fragment>
+                    )}
 
-            <button onClick={handleSave}>Save</button>
+                    {noteType === 'NoteTodos' && (
+                        <React.Fragment>
+                            <input
+                                type="text"
+                                name="title"
+                                placeholder="Title"
+                                value={info.title}
+                                onChange={handleChange}
+                            />
 
-            <div className="note-type-picker">
-                <button onClick={() => setNoteType('NoteTxt')}>📝</button>
-                <button onClick={() => setNoteType('NoteImg')}>🖼️</button>
-                <button onClick={() => setNoteType('NoteTodos')}>☑️</button>
+                            <input
+                                type="text"
+                                name="txt"
+                                placeholder="Your tasks, separated by commas"
+                                value={info.txt}
+                                onChange={handleChange}
+                            />
+                        </React.Fragment>
+                    )}
+
+                </div>
+
+                <div className="note-type-picker">
+
+                    <button
+                        className={noteType === 'NoteTxt' ? 'active' : ''}
+                        onClick={() => setNoteType('NoteTxt')}
+                    >
+                        📝
+                    </button>
+
+                    <button
+                        className={noteType === 'NoteImg' ? 'active' : ''}
+                        onClick={() => setNoteType('NoteImg')}
+                    >
+                        🖼️
+                    </button>
+
+                    <button
+                        className={noteType === 'NoteTodos' ? 'active' : ''}
+                        onClick={() => setNoteType('NoteTodos')}
+                    >
+                        ☑️
+                    </button>
+
+                </div>
+
             </div>
+
+            <button className="save-btn" onClick={handleSave}>
+                Save
+            </button>
 
         </section>
     )

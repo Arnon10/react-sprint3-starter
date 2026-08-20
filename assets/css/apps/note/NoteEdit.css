@@ -1,0 +1,114 @@
+.note-edit {
+    width: 100%;
+    margin: 30px 0;
+}
+
+.note-edit-box {
+    width: 100%;
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 12px 0 20px;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    box-sizing: border-box;
+
+    background-color: white;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.note-edit-box input {
+    flex: 1;
+
+    min-width: 0;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 18px;
+    padding: 20px 0;
+}
+
+.note-edit-box input::placeholder {
+    color: #999;
+}
+
+.note-type-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.note-type-picker button {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 18px;
+
+    opacity: 0.35;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.note-type-picker button:hover {
+    background-color: #f1f1f1;
+    opacity: 0.7;
+}
+
+.note-type-picker button.active {
+    background-color: #eee;
+    opacity: 1;
+}
+
+.save-btn {
+    margin-top: 10px;
+
+    padding: 8px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #eee;
+
+    cursor: pointer;
+}
+
+.note-inputs {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.note-inputs input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+    background: transparent;
+
+    font-size: 18px;
+    padding: 10px 0;
+}
+
+.note-inputs input + input {
+    border-top: 1px solid #e5e5e5;
+    padding-top: 12px;
+}
