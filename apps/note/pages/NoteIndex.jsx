@@ -55,6 +55,8 @@ export function NoteIndex() {
                         note.id === savedNote.id ? savedNote : note
                     )
                 )
+
+                setNoteToEdit(null)
             })
             .catch(err => {
                 console.log('err:', err)

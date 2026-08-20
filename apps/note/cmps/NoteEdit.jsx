@@ -26,6 +26,7 @@ export function NoteEdit({ onAddNote, note, onUpdateNote }) {
             }
 
             onUpdateNote(updatedNote)
+            setTxt('')
         } else {
             const newNote = {
                 type: 'NoteTxt',
@@ -39,6 +40,7 @@ export function NoteEdit({ onAddNote, note, onUpdateNote }) {
             }
 
             onAddNote(newNote)
+            setTxt('')
         }
     }
 
