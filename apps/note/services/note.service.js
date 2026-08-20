@@ -1,5 +1,5 @@
 import { storageService } from '../../../services/async-storage.service.js'
-import {utilService } from '../../../services/util.service.js'
+import { utilService } from '../../../services/util.service.js'
 
 const demoNotes = [
     {
@@ -37,6 +37,36 @@ const demoNotes = [
         info: {
             txt: 'Remember to commit your work'
         }
+    },
+    {
+        id: 'n104',
+        createdAt: Date.now() - 3000,
+        type: 'NoteImg',
+        isPinned: false,
+        style: {
+            backgroundColor: '#e8f0fe'
+        },
+        info: {
+            url: 'https://picsum.photos/300/200',
+            title: 'A nice picture'
+        }
+    },
+    {
+        id: 'n105',
+        createdAt: Date.now() - 4000,
+        type: 'NoteTodos',
+        isPinned: false,
+        style: {
+            backgroundColor: '#fce8e6'
+        },
+        info: {
+            title: 'Things to do',
+            todos: [
+                { txt: 'Learn React', isDone: false },
+                { txt: 'Build Appsus', isDone: false },
+                { txt: 'Commit my work', isDone: true }
+            ]
+        }
     }
 ]
 
@@ -53,9 +83,9 @@ function query() {
 }
 
 
-function _createData(){
+function _createData() {
     let notes = utilService.loadFromStorage(NOTES_KEY)
-    if(!notes || !notes.length) {
+    if (!notes || !notes.length) {
         notes = demoNotes
         utilService.saveToStorage(NOTES_KEY, notes)
     }
