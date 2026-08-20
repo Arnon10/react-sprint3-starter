@@ -1,11 +1,14 @@
 
+import { NotePreview } from "./NotePreview.jsx"
+
 export function NoteList({ notes }) {
     return (
         <section className="note-list">
             {notes.map(note => (
-                <div key={note.id}>
-                    {note.info.txt}
-                </div>
+                <NotePreview
+                    key={note.id}
+                    note={note}
+                />
             ))}
         </section>
     )
