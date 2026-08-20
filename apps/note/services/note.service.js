@@ -76,6 +76,7 @@ _createData()
 export const noteService = {
     query,
     post,
+    remove,
 }
 
 function query() {
@@ -84,6 +85,10 @@ function query() {
 
 function post(note){
     return storageService.post(NOTES_KEY, note)
+}
+
+function remove(noteId){
+    return storageService.remove(NOTES_KEY, noteId)
 }
 
 

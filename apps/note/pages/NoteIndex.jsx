@@ -33,6 +33,18 @@ export function NoteIndex() {
             })
     }
 
+    function onRemoveNote(noteId) {
+        noteService.remove(noteId)
+        .then(() => {
+            setNotes(prevNotes =>
+                prevNotes.filter(note => note.id !== noteId)
+            )
+        })
+        .catch(err => {
+            console.log('err:', err)
+        })
+    }
+
 
     if (!notes) return <div>loading...</div>
 
@@ -42,7 +54,7 @@ export function NoteIndex() {
 
             <NoteEdit onAddNote={onAddNote} />
 
-            <NoteList notes={notes} />
+            <NoteList notes={notes} onRemoveNote={onRemoveNote} />
         </section>
     )
 }
