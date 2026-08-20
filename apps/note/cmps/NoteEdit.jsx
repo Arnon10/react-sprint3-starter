@@ -30,31 +30,47 @@ export function NoteEdit({ onAddNote, note, onUpdateNote }) {
     }
 
     function handleSave() {
-    const savedNote = {
-        type: noteType,
-        isPinned: false,
-        style: {
-            backgroundColor: '#ffffff'
-        },
-        info
-    }
 
-    if (note) {
-        onUpdateNote({
-            ...note,
+        let noteInfo = info
+
+        if (noteType === 'NoteTodos') {
+            noteInfo = {
+                title: info.title,
+                todos: info.txt
+                    .split(',')
+                    .map(txt => ({
+                        txt: txt.trim(),
+                        isDone: false
+                    }))
+                    .filter(todo => todo.txt)
+            }
+        }
+
+        const savedNote = {
             type: noteType,
-            info
-        })
-    } else {
-        onAddNote(savedNote)
-    }
+            isPinned: false,
+            style: {
+                backgroundColor: '#ffffff'
+            },
+            info: noteInfo
+        }
 
-    setInfo({
-        txt: '',
-        url: '',
-        title: ''
-    })
-}
+        if (note) {
+            onUpdateNote({
+                ...note,
+                type: noteType,
+                info: noteInfo
+            })
+        } else {
+            onAddNote(savedNote)
+        }
+
+        setInfo({
+            txt: '',
+            url: '',
+            title: ''
+        })
+    }
 
     return (
         <section className="note-edit">
@@ -90,13 +106,23 @@ export function NoteEdit({ onAddNote, note, onUpdateNote }) {
             )}
 
             {noteType === 'NoteTodos' && (
-                <input
-                    type="text"
-                    name="txt"
-                    placeholder="Add a todo"
-                    value={info.txt}
-                    onChange={handleChange}
-                />
+                <React.Fragment>
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Title"
+                        value={info.title}
+                        onChange={handleChange}
+                    />
+
+                    <input
+                        type="text"
+                        name="txt"
+                        placeholder="Your tasks, separated by commas"
+                        value={info.txt}
+                        onChange={handleChange}
+                    />
+                </React.Fragment>
             )}
 
             <button onClick={handleSave}>Save</button>
