@@ -1,6 +1,7 @@
 
 import { noteService } from '../services/note.service.js'
 import { NoteList } from '../cmps/NoteList.jsx'
+import { NoteEdit } from '../cmps/NoteEdit.jsx'
 
 const { useState, useEffect } = React
 
@@ -22,12 +23,25 @@ export function NoteIndex() {
             })
     }
 
+    function onAddNote(note) {
+        noteService.post(note)
+            .then(savedNote => {
+                setNotes(prevNotes => [...prevNotes, savedNote])
+            })
+            .catch(err => {
+                console.log('err:', err)
+            })
+    }
+
 
     if (!notes) return <div>loading...</div>
 
     return (
         <section className="container">
             <h1>Notes</h1>
+
+            <NoteEdit onAddNote={onAddNote} />
+
             <NoteList notes={notes} />
         </section>
     )

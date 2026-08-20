@@ -75,11 +75,15 @@ _createData()
 
 export const noteService = {
     query,
-
+    post,
 }
 
 function query() {
     return storageService.query(NOTES_KEY)
+}
+
+function post(note){
+    return storageService.post(NOTES_KEY, note)
 }
 
 
