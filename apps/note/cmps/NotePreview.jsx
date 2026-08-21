@@ -2,15 +2,37 @@ import { NoteTxt } from "./NoteTxt.jsx"
 import { NoteImg } from "./NoteImg.jsx"
 import { NoteTodos } from "./NoteTodos.jsx"
 
-export function NotePreview({ note, onRemoveNote, onEditNote }) {
+export function NotePreview({ note, onRemoveNote, onEditNote, onChangeColor }) {
 
     const DynamicCmp = getDynamicCmp(note.type)
 
     return (
         <article className="note-preview" style={note.style}>
             <DynamicCmp info={note.info} />
-            <button onClick={() => onRemoveNote(note.id)}>Delete</button>
-            <button onClick={() => onEditNote(note)}>Edit</button>
+            <div className="note-actions">
+
+                <button onClick={() => onEditNote(note)}>
+                    ✏️
+                </button>
+
+                <button onClick={() => onRemoveNote(note.id)}>
+                    🗑️
+                </button>
+
+                <label className="color-btn">
+                    🎨
+                    <input
+                        type="color"
+                        value={note.style.backgroundColor}
+                        onChange={ev => onChangeColor(note.id, ev.target.value)}
+                    />
+                </label>
+
+                <button>
+                    📌
+                </button>
+
+            </div>
         </article>
     )
 }

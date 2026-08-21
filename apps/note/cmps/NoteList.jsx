@@ -1,7 +1,7 @@
 
 import { NotePreview } from "./NotePreview.jsx"
 
-export function NoteList({ notes, onRemoveNote, onEditNote }) {
+export function NoteList({ notes, onRemoveNote, onEditNote, onChangeColor }) {
     return (
         <section className="note-list">
             {notes.map(note => (
@@ -10,6 +10,7 @@ export function NoteList({ notes, onRemoveNote, onEditNote }) {
                     note={note}
                     onRemoveNote={onRemoveNote}
                     onEditNote={onEditNote}
+                    onChangeColor={onChangeColor}
                 />
             ))}
         </section>

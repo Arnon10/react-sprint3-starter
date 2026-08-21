@@ -63,6 +63,28 @@ export function NoteIndex() {
             })
     }
 
+    function onChangeColor(noteId, color) {
+    const note = notes.find(note => note.id === noteId)
+
+    const updatedNote = {
+        ...note,
+        style: {
+            ...note.style,
+            backgroundColor: color
+        }
+    }
+
+    noteService.put(updatedNote)
+        .then(savedNote => {
+            setNotes(prevNotes =>
+                prevNotes.map(note =>
+                    note.id === savedNote.id ? savedNote : note
+                )
+            )
+        })
+        .catch(err => console.log('err:', err))
+}
+
 
     if (!notes) return <div>loading...</div>
 
@@ -72,7 +94,7 @@ export function NoteIndex() {
 
             <NoteEdit onAddNote={onAddNote} note={noteToEdit} onUpdateNote={onUpdateNote} />
 
-            <NoteList notes={notes} onRemoveNote={onRemoveNote} onEditNote={setNoteToEdit} />
+            <NoteList notes={notes} onRemoveNote={onRemoveNote} onEditNote={setNoteToEdit} onChangeColor={onChangeColor} />
         </section>
     )
 }
